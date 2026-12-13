@@ -113,7 +113,7 @@ footer{padding-block:24px 40px;color:var(--dim)}
 <div id="list"></div>
 <p class="note">Con teclado o control: flechas para moverte, Enter para ver, o marca el número del canal. La resolución es la máxima que cada canal transmite. Si se ve borroso, en YouTube abre el engrane, entra a Calidad y escoge la más alta.</p>
 <p class="note">«Twitch» y «Archivo» son canales fuera de YouTube. «Archivo» quiere decir que empieza desde el principio cuando le das clic, no es señal en vivo.</p>
-<p class="note">Sumo: el torneo de enero va del 10 al 24 de enero de 2027. NHK World, el canal <span id="nhk"></span>, pasaría resúmenes y cuatro días en vivo, según guías de aficionados. Confirma el horario antes.</p>
+<p class="note">Sumo: el torneo de enero va del 10 al 24 de enero de 2027. NHK World pasaría resúmenes y cuatro días en vivo en <a href="https://www3.nhk.or.jp/nhkworld/en/live_tv/" target="_blank" rel="noopener">su sitio</a>, según guías de aficionados. Confirma el horario antes.</p>
 <p class="note">Cine mexicano clásico: lo pasa gratis <a href="https://pluto.tv/mx/watch/live-tv/29358/" target="_blank" rel="noopener">Pluto TV, Cine Clásico</a>. Ese abre afuera porque no encontramos permiso para ponerlo aquí.</p>
 </section>
 
@@ -250,7 +250,7 @@ let fav=new Set(load()),cur=0,hd=false,onlyFav=false,tune=null,last=null;
 const star=c=>`<button class="fav" data-f="${c.h}" aria-pressed="${fav.has(c.h)}" aria-label="Favorito: ${c.name}">${fav.has(c.h)?'★':'☆'}</button>`;
 const link=(c,inner)=>`<a href="${c.url}" target="_blank" rel="noopener" data-n="${c.n}">${inner}</a>`;
 const hora=tz=>new Intl.DateTimeFormat('es-MX',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
-$('#n').textContent=C.length;$('#nhk').textContent=C.find(c=>c.h==='NHKWORLDJAPAN').n;
+$('#n').textContent=C.length;
 let bars=[];
 const draw=()=>{$('#bars').innerHTML=G.map((g,i)=>`<div class="bar" style="--c:${g[3]};--t:${g[4]}"><button class="tab" data-g="${i}"><b>${g[0]}</b>${g[1]?`<span data-tz="${g[1]}"></span>`:''}</button><div class="in"><h2>${g[0]}</h2><p class="now">${g[1]?`En ${g[2]==='UTC'?'horario universal':g[2]} son las <span data-tz="${g[1]}"></span>`:g[2]}</p>${C.filter(c=>c.gi===i).map(c=>`<div class="ch">${link(c,`<i>${c.n}</i><span><b>${c.name}</b><small>${c.lang}</small></span><span class="q">${tag(c)}</span>`)}${star(c)}</div>`).join('')}</div></div>`).join('');
 bars=[...document.querySelectorAll('.bar')]};
