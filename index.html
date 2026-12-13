@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La tele del mundo</title>
 <meta name="author" content="Antonio Brandi">
-<meta name="description" content="Guía gratis de 44 canales de noticias en vivo de todo el mundo, ordenados por país.">
-<meta name="claude:search" content="Guía de canales de noticias internacionales en vivo y gratis, ordenados por país. Se escoge un país en una carta de ajuste de barras de colores y cada canal abre su señal oficial; se cambia entre YouTube y el sitio de cada cadena, se maneja con control, teclado o dedo, con favoritos, buscador y filtro de HD. También explica cómo armar una cajita portátil para cualquier pantalla. Otros nombres: guía de TV, zapping, canales en vivo, TV en línea.">
+<meta name="description" content="Guía gratis de canales en vivo de todo el mundo: noticias, cine, deportes raros, espacio y cámaras.">
+<meta name="claude:search" content="Guía de canales en vivo y gratis: noticias por país, cine, deportes raros, espacio, cámaras y cosas random. Se escoge un país o tema en una carta de ajuste de barras de colores y cada canal se ve dentro de la página; se maneja con control, teclado o dedo, con favoritos, buscador y filtro de HD. También explica cómo armar una cajita portátil para cualquier pantalla. Otros nombres: guía de TV, zapping, canales en vivo, TV en línea.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
 :root{color-scheme:dark;--k:#0c0c0e;--w:#f6f6f2;--y:#ffe100;--dim:#b9b9c0}
@@ -21,15 +21,14 @@ header{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:end;justify-content
 header p{color:var(--dim)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;background:var(--y);color:#000;font-weight:800;font-stretch:112%;text-decoration:none;cursor:pointer}
 
-.acts{display:flex;flex-wrap:wrap;gap:10px}.seg{display:flex;border:2px solid var(--w)}
-.seg button{min-height:44px;padding:6px 16px;border:0;background:none;font-weight:800;cursor:pointer}.seg button[aria-pressed=true]{background:var(--w);color:#000}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
 
 /* carta de ajuste */
-#bars{display:flex;height:clamp(500px,70vh,820px)}
+#bars{display:flex;height:clamp(560px,76vh,900px)}
 .bar{flex:1 1 0;display:flex;background:var(--c);color:var(--t);transition:flex-grow .28s ease-out;overflow:hidden}
-.bar.on{flex-grow:7}
+.bar.on{flex-grow:9}
 .tab{flex:1;display:flex;align-items:flex-start;justify-content:space-between;border:0;background:none;padding:18px 0;cursor:pointer;writing-mode:vertical-rl;line-height:1;align-items:center}
-.tab b{font-size:clamp(17px,1.9vw,27px);font-weight:900;font-stretch:118%;white-space:nowrap}
+.tab b{font-size:clamp(16px,1.6vw,26px);font-weight:900;font-stretch:118%;white-space:nowrap}
 .tab span{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .on .tab,.bar:not(.on) .in{display:none}
 .in{flex:1;display:flex;flex-direction:column;padding:20px clamp(14px,2vw,30px) 0;overflow-y:auto}
@@ -82,6 +81,7 @@ footer{padding-block:24px 40px;color:var(--dim)}
 #tv.on{display:flex}#tv iframe{flex:1;width:100%;border:0}#tv::before{content:"Sintonizando…";position:absolute;inset:0 0 70px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#3dff5e;z-index:-1}
 #tv nav{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#000}
 #tv nav b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#no{position:absolute;inset:0 0 70px;margin:auto;height:fit-content;max-width:min(90%,32em);padding:20px;background:#000;font-size:22px;font-weight:800;text-align:center}
 #tv button,#tv nav a{min-height:44px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border:0;background:#2a2a30;color:#fff;font-weight:800;cursor:pointer;text-decoration:none}
 
 @media(max-width:820px){
@@ -96,11 +96,11 @@ footer{padding-block:24px 40px;color:var(--dim)}
 </style></head><body>
 
 <header class="pad"><div><h1>La tele del mundo</h1>
-<p><span id="n"></span> canales en vivo, gratis y sin registrarte. Escoge país y dale.</p></div>
-<div class="acts"><div class="seg" role="group" aria-label="Fuente de la señal"><button data-s="yt" aria-pressed="true">YouTube</button><button data-s="of" aria-pressed="false">Sitio oficial</button></div><a class="btn" id="zap" target="_blank" rel="noopener" href="#">Ponme lo que sea</a></div></header>
+<p><span id="n"></span> canales gratis y sin registrarte. Escoge país o tema y dale.</p><p id="aviso" hidden>Aquí los canales abren afuera. Para verlos sin salir, usa la <a href="https://antoniobrandi.github.io/la-tele-del-mundo/" target="_blank" rel="noopener">versión web</a>.</p></div>
+<div class="acts"><a class="btn" id="zap" target="_blank" rel="noopener" href="#">Ponme lo que sea</a></div></header>
 
 <main>
-<section id="bars" aria-label="Canales por país"></section>
+<section id="bars" aria-label="Canales por país y tema"></section>
 <div class="strip" aria-hidden="true"><i style="background:#1d2cf3"></i><i style="background:#0c0c0e"></i><i style="background:#e0138c"></i><i style="background:#0c0c0e"></i><i style="background:#00cfe0"></i><i style="background:#0c0c0e"></i><i style="background:#f6f6f2"></i></div>
 
 <section id="guia" class="pad">
@@ -112,7 +112,9 @@ footer{padding-block:24px 40px;color:var(--dim)}
 <button id="fv" aria-pressed="false">Mis favoritos</button></div>
 <div id="list"></div>
 <p class="note">Con teclado o control: flechas para moverte, Enter para ver, o marca el número del canal. La resolución es la máxima que cada canal transmite. Si se ve borroso, en YouTube abre el engrane, entra a Calidad y escoge la más alta.</p>
-<p class="note">Con «Sitio oficial» los canales abren en la página de cada cadena, fuera de YouTube. Los que no tienen señal propia siguen en YouTube. Para cine y series gratis, también está <a href="https://pluto.tv/latam/live-tv" target="_blank" rel="noopener">Pluto TV</a>.</p>
+<p class="note">«Twitch» y «Archivo» son canales fuera de YouTube. «Archivo» quiere decir que empieza desde el principio cuando le das clic, no es señal en vivo.</p>
+<p class="note">Sumo: el torneo de enero va del 10 al 24 de enero de 2027. NHK World, el canal <span id="nhk"></span>, pasaría resúmenes y cuatro días en vivo, según guías de aficionados. Confirma el horario antes.</p>
+<p class="note">Cine mexicano clásico: lo pasa gratis <a href="https://pluto.tv/mx/watch/live-tv/29358/" target="_blank" rel="noopener">Pluto TV, Cine Clásico</a>. Ese abre afuera porque no encontramos permiso para ponerlo aquí.</p>
 </section>
 
 <section id="caja" class="pad"><div class="two">
@@ -146,52 +148,111 @@ footer{padding-block:24px 40px;color:var(--dim)}
 <div><dt>Rai 1 y Telefe completo</dt><dd>Rai 1 está bloqueada fuera de Italia. De Telefe hay noticias en vivo, no toda la programación.</dd></div></dl></section>
 </main>
 <section id="autor" class="pad"><div><h2>Hecha por Antonio Brandi</h2><p>Diseñada y programada con ayuda de IA.</p></div><a class="btn" href="https://github.com/antoniobrandi" target="_blank" rel="noopener">Ver mi GitHub</a></section>
-<footer class="pad">Proyecto personal, gratis e independiente, sin relación con las cadenas. No guarda ni retransmite video: cada señal viene del canal oficial, y las marcas son de sus dueños. Revisadas desde México el 13 de diciembre de 2026. En los dos casos ves lo que el canal tenga en vivo en ese momento.</footer>
+<footer class="pad">Proyecto personal, gratis e independiente, sin relación con las cadenas. No guarda ni retransmite video: cada señal viene del reproductor público de quien la transmite, y las marcas son de sus dueños. Revisadas desde México el 13 de diciembre de 2026. En los dos casos ves lo que el canal tenga en vivo en ese momento.</footer>
 
 <div id="osd" class="big" aria-live="polite"></div>
 <div id="tv" role="dialog" aria-label="Reproductor"><iframe id="fr" title="Canal en vivo" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<nav><button id="pv" aria-label="Canal anterior">−</button><button id="nx" aria-label="Canal siguiente">+</button><b id="tt"></b><a id="yt" target="_blank" rel="noopener">YouTube</a><button id="cl">Cerrar</button></nav></div>
+<p id="no" role="status" hidden>Este canal no está disponible ahorita. Pícale a + para ver el siguiente.</p>
+<nav><button id="pv" aria-label="Canal anterior">−</button><button id="nx" aria-label="Canal siguiente">+</button><b id="tt"></b><a id="yt" target="_blank" rel="noopener">Abrir afuera</a><button id="cl">Cerrar</button></nav></div>
 
 <script>{
-const $=q=>document.querySelector(q), ES='Español',EN='Inglés',FR='Francés',IT='Italiano',KO='Coreano',PT='Portugués',AR='Árabe';
-// [nombre, usuario de YouTube o URL, idioma, resolución, id del canal si se puede ver dentro de la página ('' = abre en su sitio)]
+const $=q=>document.querySelector(q), ES='Español',EN='Inglés',FR='Francés',IT='Italiano',KO='Coreano',PT='Portugués',AR='Árabe',JA='Japonés',NO='Sin palabras';
+// [nombre, usuario de YouTube o URL, idioma, resolución, fuentes en orden de intento ('' = no permite verse aquí)]
+// Fuentes: UC… canal de YouTube, v:… video de YouTube, tw:… Twitch, ia:… Internet Archive, https://… reproductor oficial
 const G=[
 ['Alemania','Europe/Berlin','Berlín','#ffe100','#000',[
  ['DW Español','dwespanol',ES,'1080p60','UCT4Jg8h03dD0iN3Pb5L0PMA'],['DW News','dwnews',EN,'1080p60','UCknLrEdhRCp1aegoMqRaCZg']]],
 ['Francia','Europe/Paris','París','#1d2cf3','#fff',[
- ['France 24 Español','France24_es',ES,'1080p','UCUdOoVWuWmgo1wByzcsyKDQ'],['France 24 en francés','France24',FR,'1080p','UCCCPCZNChQdGa9EkATeye4g'],['France 24 English','France24_en',EN,'1080p','UCQfwfsi5VrQ8yKZ-UWmAEFg'],['franceinfo','franceinfo',FR,'1080p60',''],['BFM2','BFMTV',FR,'1080p','UCXwDLMDV86ldKoFVc_g8P0g']]],
+ ['France 24 Español','France24_es',ES,'1080p','UCUdOoVWuWmgo1wByzcsyKDQ'],['France 24 en francés','France24',FR,'1080p','UCCCPCZNChQdGa9EkATeye4g'],['France 24 English','France24_en',EN,'1080p','UCQfwfsi5VrQ8yKZ-UWmAEFg'],['franceinfo','franceinfo',FR,'1080p60','v:NG7ZX42nZKc UCO6K_kkdP-lnSCiO3tPx7WA'],['BFM2','BFMTV',FR,'1080p','UCXwDLMDV86ldKoFVc_g8P0g']]],
 ['Italia','Europe/Rome','Roma','#f6f6f2','#000',[
  ['Rai News 24','https://www.raiplay.it/dirette/rainews24',IT,'720p',''],['Euronews Italiano','euronewsit',IT,'720p','UC1mX9vuLOYf8fhaXS_KcDRg']]],
 ['Corea','Asia/Seoul','Seúl','#e0138c','#fff',[
- ['KBS World TV','kbsworldtv',KO,'1080p',''],['KBS News','newskbs',KO,'1080p',''],['YTN','ytnnews24',KO,'1080p',''],['MBC News','MBCNEWS11',KO,'1080p60',''],['SBS News','sbsnews8',KO,'1080p','']]],
+ ['KBS World TV','kbsworldtv',KO,'1080p','v:-rleEnGt__s UC5BMQOsAB8hKUyHu9KI6yig'],['KBS News','newskbs',KO,'1080p','v:E956seUVRRk UCcQTRi69dsVYHN3exePtZ1A'],['YTN','ytnnews24',KO,'1080p','v:JAHwwz3UDUA UChlgI3UHCOnwUGzWzbJ3H5w'],['MBC News','MBCNEWS11',KO,'1080p60','v:fauD1qJO2LA UCF4Wxdo3inmxP-Y59wXDsFw'],['SBS News','sbsnews8',KO,'1080p','v:pNjZ8wPkNQc UCkinYTS9IHqOEwR1Sze2JTw']]],
 ['Brasil','America/Sao_Paulo','São Paulo','#19c24c','#000',[
- ['CNN Brasil','CNNbrasil',PT,'1080p',''],['Record News','recordnews',PT,'1080p',''],['SBT News','sbtnews',PT,'1080p',''],['Jovem Pan News','jovempannews',PT,'1080p','']]],
+ ['CNN Brasil','CNNbrasil',PT,'1080p','v:MmbOdhpu-gE UCvdwhh_fDyWccR42-rReZLw'],['Record News','recordnews',PT,'1080p','v:-ZgvslbHA1A UCuiLR4p6wQ3xLEm15pEn1Xw'],['SBT News','sbtnews',PT,'1080p','v:2Ky9AdnW3qo UC376n347Ob5Lwzq2WGzF1AA'],['Jovem Pan News','jovempannews',PT,'1080p','v:eTz4XgOQaAE UCP391YRAjSOdM_bwievgaZA']]],
 ['Argentina','America/Argentina/Buenos_Aires','Buenos Aires','#00cfe0','#000',[
- ['Telefe Noticias','telefenoticias',ES,'720p',''],['Canal 26','canal26',ES,'1440p',''],['TN','todonoticias',ES,'1080p','UCj6PcyLvpnIRT_2W_mwa9Aw'],['C5N','C5N',ES,'1080p','UCFgk2Q2mVO1BklRQhSv6p0w'],['LN+','lanacion',ES,'1080p',''],['A24','A24com',ES,'1080p','UCR9120YBAqMfntqgRTKmkjQ']]],
+ ['Telefe Noticias','telefenoticias',ES,'720p',''],['Canal 26','canal26',ES,'1440p','v:lbsJWb2F5pw UCrpMfcQNog595v5gAS-oUsQ'],['TN','todonoticias',ES,'1080p','UCj6PcyLvpnIRT_2W_mwa9Aw'],['C5N','C5N',ES,'1080p','UCFgk2Q2mVO1BklRQhSv6p0w'],['LN+','lanacion',ES,'1080p','v:FEWZjXJ7M0c UCba3hpU7EFBSk817y9qZkiA'],['A24','A24com',ES,'1080p','UCR9120YBAqMfntqgRTKmkjQ']]],
 ['Estados Unidos','America/New_York','Nueva York','#d81818','#fff',[
- ['NBC News NOW','NBCNews',EN,'1080p','UCeY0bbntWzzVIaj2z3QigXg'],['CBS News 24/7','CBSNews',EN,'720p60','UC8p1vwvWtl6T73JiExfWs1g'],['LiveNOW from FOX','LiveNOWFox',EN,'720p',''],['ABC News Live','ABCNews',EN,'720p','UCBi2mrWuNuyYy4gbM6fU18Q'],['Bloomberg','markets',EN,'1080p','UCIALMKvObZNtJ6AmdCLP7Lg'],['Yahoo Finance','yahoofinance',EN,'1080p','UCEAZeUIeJs0IjQiqTCdVSIg']]],
+ ['NBC News NOW','NBCNews',EN,'1080p','UCeY0bbntWzzVIaj2z3QigXg'],['CBS News 24/7','CBSNews',EN,'720p60','UC8p1vwvWtl6T73JiExfWs1g'],['LiveNOW from FOX','LiveNOWFox',EN,'720p','v:gfk805nvRoo UCJg9wBPyKMNA5sRDnvzmkdg'],['ABC News Live','ABCNews',EN,'720p','UCBi2mrWuNuyYy4gbM6fU18Q'],['Bloomberg','markets',EN,'1080p','UCIALMKvObZNtJ6AmdCLP7Lg'],['Yahoo Finance','yahoofinance',EN,'1080p','UCEAZeUIeJs0IjQiqTCdVSIg']]],
 ['Qatar','Asia/Qatar','Doha','#32006a','#fff',[
- ['Al Jazeera English','aljazeeraenglish',EN,'1080p','UCNye-wNBqNL5ZzHSJj3l8Bg'],['Al Jazeera en árabe','aljazeera',AR,'1080p','']]],
+ ['Al Jazeera English','aljazeeraenglish',EN,'1080p','UCNye-wNBqNL5ZzHSJj3l8Bg'],['Al Jazeera en árabe','aljazeera',AR,'1080p','v:FelGGahCbS8 UCfiwzLy-8yKzIbsmZTzxDgw']]],
 ['México','America/Mexico_City','Ciudad de México','#ffe100','#000',[
  ['Milenio','milenio',ES,'1080p','UCFxHplbcoJK9m70c4VyTIxg'],['Canal Once','CanalOnceIPN',ES,'1080p','UCqaOSuXiGdnuoqXBda-XD2A'],['N+ Foro','nmas',ES,'720p','UCUsm-fannqOY02PNN67C0KA']]],
 ['Más mundo','UTC','UTC','#0c0c0e','#f6f6f2',[
- ['RTVE 24 Horas, España','rtvenoticias',ES,'1080p','UC7QZIf0dta-XPXsp9Hv4dTw'],['NTN24, Colombia','NTN24',ES,'1080p','UCEJs1fTF3KszRJGxJY14VrA'],['Euronews Español','euronewses',ES,'720p','UCyoGb3SMlTlB8CLGVH4c8Rw'],['Sky News, Reino Unido','SkyNews',EN,'1080p',''],['NHK World, Japón','NHKWORLDJAPAN',EN,'1080p','UCSPEjw8F2nQDtmUKPFNF7_A'],['CNA, Singapur','channelnewsasia',EN,'1080p','UC83jt4dlz1Gjl58fzQrrKZg'],['TRT World, Turquía','TRTWorld',EN,'1080p','UC7fWeaHhqgM4Ry-RMpM2YYw'],['Africanews','africanews',EN,'720p','UC1_E8NeF5QHY2dtdLRBCCLA'],['NASA, la Tierra desde el espacio','NASA',EN,'720p60','']]]];
-// Segunda fuente: la página en vivo del propio canal, fuera de YouTube.
-const OF={dwespanol:'https://www.dw.com/es/live-tv/channel-spanish',dwnews:'https://www.dw.com/en/live-tv/channel-english',France24_es:'https://www.france24.com/es/en-vivo',France24:'https://www.france24.com/fr/direct',France24_en:'https://www.france24.com/en/live',franceinfo:'https://www.franceinfo.fr/en-direct/tv.html',BFMTV:'https://www.bfmtv.com/en-direct/',newskbs:'https://onair.kbs.co.kr/',CNNbrasil:'https://www.cnnbrasil.com.br/ao-vivo/',telefenoticias:'https://www.mitelefe.com/telefe-en-vivo',todonoticias:'https://tn.com.ar/envivo/24hs/',C5N:'https://www.c5n.com/vivo',lanacion:'https://www.lanacion.com.ar/lnmas/',A24com:'https://www.a24.com/vivo',NBCNews:'https://www.nbcnews.com/watch',CBSNews:'https://www.cbsnews.com/live/',LiveNOWFox:'https://www.livenowfox.com/live',ABCNews:'https://abcnews.com/live',aljazeeraenglish:'https://www.aljazeera.com/video/live',aljazeera:'https://www.aljazeera.net/video/live',CanalOnceIPN:'https://canalonce.mx/en-vivo',nmas:'https://www.nmas.com.mx/en-vivo/',rtvenoticias:'https://www.rtve.es/play/videos/directo/canales-lineales/24h/',NTN24:'https://www.ntn24.com/en-vivo',SkyNews:'https://news.sky.com/watch-live',channelnewsasia:'https://www.channelnewsasia.com/watch'};
-const C=[];G.forEach((g,gi)=>g[5].forEach(c=>C.push({n:C.length+1,gi,name:c[0],h:c[1],lang:c[2],q:c[3],id:c[4],yt:c[1].startsWith('http')?'':`https://www.youtube.com/@${c[1]}/live`,of:c[1].startsWith('http')?c[1]:OF[c[1]]||''})));
+ ['RTVE 24 Horas, España','rtvenoticias',ES,'1080p','UC7QZIf0dta-XPXsp9Hv4dTw'],['NTN24, Colombia','NTN24',ES,'1080p','UCEJs1fTF3KszRJGxJY14VrA'],['Euronews Español','euronewses',ES,'720p','UCyoGb3SMlTlB8CLGVH4c8Rw'],['Sky News, Reino Unido','SkyNews',EN,'1080p','v:4SrFc87iK5E UCoMdktPbSTixAyNGwb-UYkQ'],['NHK World, Japón','NHKWORLDJAPAN',EN,'1080p','UCSPEjw8F2nQDtmUKPFNF7_A'],['CNA, Singapur','channelnewsasia',EN,'1080p','UC83jt4dlz1Gjl58fzQrrKZg'],['TRT World, Turquía','TRTWorld',EN,'1080p','UC7fWeaHhqgM4Ry-RMpM2YYw'],['Africanews','africanews',EN,'720p','UC1_E8NeF5QHY2dtdLRBCCLA'],['NASA, la Tierra desde el espacio','NASA',EN,'720p60','v:zY-ep8L9KGQ UCLA_DiR1FfKNvjuUpBHmylQ']]],
+['Cine','','Acción, terror independiente y animación libre. Las de archivo empiezan cuando le das clic.','#d81818','#fff',[
+ ['TodoCine, acción latina','Todo_Cine',ES,'1080p','UCNaBqvbgUDVSP3TLLolknwg v:fTi3aTD7JxM'],
+ ['Adrenalina Pura TV','AdrenalinaPuraTVLT',ES,'1080p','UCzmWjMOI7_ycJ3JFAXSrM7A v:Jq79-2OFAAw'],
+ ['Runtime, acción','runtimelatam',ES,'1080p','UC9siLvJBvmESA3zNS9Jnxbw v:oR3zVZsUR5g'],
+ ['Cranked Up, terror indie','CrankedUpFilms',EN,'1080p','v:rGMzFcS1Ud8 v:_V151IfB7Gg'],
+ ['Elvira, terror de medianoche','ShoutStudios',EN,'1080p','v:GNHDAzBSPR0'],
+ ['MST3K, cine malo comentado','MST3K',EN,'Twitch','tw:mst3k'],
+ ['RiffTrax, burla de películas','FreeStream_Comedy',EN,'Twitch','tw:rifftrax'],
+ ['Blender Movies, animación libre','castlifyapp',EN,'1080p','UCejdAgiOXm0wNcS8z43NmWQ v:kCcK_pJ7D0E'],
+ ['Sita Sings the Blues','ia-sita',EN,'Archivo','ia:Sita_Sings_the_Blues'],
+ ['Sintel','ia-sintel',EN,'Archivo','ia:Sintel'],
+ ['Tears of Steel','ia-tears',EN,'Archivo','ia:Tears-of-Steel']]],
+['Deportes raros','','Robots, carreras de lanchas y caballos que jalan trineos. Los de evento no siempre están al aire.','#19c24c','#000',[
+ ['BattleBots, pelea de robots','BattleBots',EN,'1080p','v:JS94ZmhYUHQ UCxNDM5ZhvDa_Z1qTUap7IRw'],
+ ['Banei, caballos con trineo','banei',JA,'1080p','UCyjlxPcoYAbpwlr5wjUA_5g'],
+ ['Boatrace, lanchas de Japón','boatrace129',JA,'1080p','UC2CWDMG18mpBGXkI9KHdACQ'],
+ ['World Surf League','wsl',EN,'2160p','UChuLeaTGRcfzo0UjL-2qSbQ'],
+ ['Surfline, olas en vivo','Surfline',EN,'1080p','UC4i3-yfVazfuqwoz71T79Sw'],
+ ['FUEL TV, motocross','FUELTVMoto',EN,'1080p','UCnRtdFyCau444ZFg9jlLgLA'],
+ ['FloRacing, carreras de tierra','floracing',EN,'1080p','UCsBpaO5MA7_eXMabkdzT8ZA'],
+ ['Outside TV, esquí','OutsideWatch',EN,'1080p','UCl3x43YzlP2RyWCNpOWV2oA'],
+ ['Golden Globe, vela en solitario','Goldengloberace',EN,'1080p','UCHAanPHup_V8JHJLSwQbKmQ'],
+ ['Disc golf','DiscGolfProTour',EN,'1080p','UCw0WzNn6m2Na6ZW7rKqWI3g'],
+ ['SquashTV','squashtv',EN,'1080p','UCklie6BM0fhFvzWYqQVoCTA'],
+ ['Peak Fighting, MMA','PeakFighting',EN,'720p','UCns44B3GkzcG9k0objeyN_w'],
+ ['Baduk TV, el juego de Go','BadukTV_official',KO,'1080p','UC_kyhuCGhgbur6g7NJ_Nrqw'],
+ ['Claro Sports','clarosports',ES,'1080p','UCqfCJBfrFSO4tZM1LNZTBFQ']]],
+['Espacio y tecno','','La Tierra desde el espacio, cohetes y cómo se hacen las cosas.','#1d2cf3','#fff',[
+ ['Sen, la Tierra en 4K','Sen',EN,'2160p','v:fO9e9jnhYK8'],
+ ['LabPadre, base de cohetes','LabPadre',EN,'1440p','v:XTNRGKHiZNg v:B89oRmywnJo'],
+ ['NASASpaceflight','NASASpaceflight',EN,'1080p','v:mhJRzQsLZGg v:Jm8wRjD3xVA'],
+ ['Spaceflight Now','SpaceflightNowVideo',EN,'1080p','v:thfYPsRqxmw'],
+ ['Cómo se hace','sciencechannel',EN,'1080p','v:rN-P5lCet9k'],
+ ['Bloomberg Originals','business',EN,'1080p','v:OlUMDZchivQ'],
+ ['GlobalQuake, sismos del mundo','GlobalQuake',EN,'1080p60','v:rvtygG4n6ew']]],
+['Cámaras en vivo','','Volcanes, ciudades, animales y trenes, sin nadie hablando encima.','#00cfe0','#000',[
+ ['Popocatépetl en 4K','popo',ES,'2160p','v:S2EdzALBofQ v:bNTQZpnLNqQ'],
+ ['Volcán de Colima','colima',ES,'480p','v:a_HTsnPPv8g'],
+ ['Teotihuacán','teo',ES,'480p','v:-ECmUfp4NIM'],
+ ['Zócalo de la CDMX','zocalo',ES,'480p','v:gj6lXqFzzbQ'],
+ ['Playa de Cancún','royalresorts7000',NO,'1080p','v:fQJRrJkDKo8'],
+ ['Volcán Kilauea, Hawái','usgs',NO,'1080p','v:JH8npQ8FhjA v:gXKuUyKt8mc'],
+ ['Venecia en 4K','ILoveYouVenice',NO,'2160p','v:nviU2HYj-Jc v:zKGzYuT5tg0'],
+ ['Cruce de Shibuya, Tokio','shibuya',NO,'720p','v:dfVK7ld38Ys v:5B4LmH4JbnY'],
+ ['Aeropuerto Haneda, Tokio','haneda',NO,'1080p','v:Pmdk2kHf-l8'],
+ ['Medusas de Monterey','MontereyBayAquarium',NO,'1080p','v:eQ_foBERmzA'],
+ ['Nutrias de Vancouver','VancouverAquarium',NO,'1080p','v:9mg9PoFEX2U'],
+ ['Arrecife de coral','ExploreLiveNatureCams',NO,'1080p','v:DHUnz4dyb54'],
+ ['Desierto de Namibia','NamibiaCam',NO,'1080p','v:ydYDqZQpim8 v:AeMUdOPFcXI'],
+ ['Cabina de tren, Noruega','RailCowGirl',NO,'1440p60','v:j9yokDlpsIM'],
+ ['Virtual Railfan, trenes','VirtualRailfan',EN,'1080p60','v:_Kk5anP-dQg v:VW9EWRbjKl8']]],
+['Lo random','','Comerciales viejos, El Chavo, ventas por tele y lo que no cabe en otro lado.','#e0138c','#fff',[
+ ['RetroStrange TV, rarezas','retrostrange',EN,'720p','https://live.retrostrange.com/embed/video/'],
+ ['Comerciales de los 50 y 60','ia-anuncios',EN,'Archivo','ia:Televisi1960'],
+ ['El Chavo del 8','elchavodel8',ES,'1080p','v:fy_fYd3ZwPE'],
+ ['Distrito Comedia','DistritoComediaOf',ES,'1080p','v:zW5UhW267cQ v:t8HuqJeu6LE'],
+ ['Mr Bean','MrBean',NO,'1080p','v:S_71wzZMf0M'],
+ ['Bob Ross, pintura','bobross_thejoyofpainting',EN,'Twitch','tw:bobross'],
+ ['Bonanza, vaqueros','WatchWildWestTV',ES,'1080p','v:Dww2lZS7mmQ v:EHNbov11tBQ']]]];
+const YV=/^v:/,YC=/^UC/;
+const afuera=(h,t)=>{const f=t[0]||'';return f.startsWith('http')?f:f.startsWith('tw:')?'https://www.twitch.tv/'+f.slice(3):f.startsWith('ia:')?'https://archive.org/details/'+f.slice(3):h.startsWith('http')?h:YV.test(f)?'https://www.youtube.com/watch?v='+f.slice(2):YC.test(f)?`https://www.youtube.com/channel/${f}/live`:`https://www.youtube.com/@${h}/live`};
+const C=[];G.forEach((g,gi)=>g[5].forEach(c=>{const t=c[4]?c[4].split(' '):[];C.push({n:C.length+1,gi,name:c[0],h:c[1],lang:c[2],q:c[3],t,url:afuera(c[1],t)})}));
 // Dentro de claude.ai no se permite video de otros sitios: ahí los canales abren en YouTube.
 const own=window.top===window.self&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname);
 const load=()=>{try{return JSON.parse(localStorage.getItem('tele-fav'))||[]}catch{return[]}};
-let src='yt';try{src=localStorage.getItem('tele-src')||'yt'}catch{}
-const url=c=>(src==='of'?c.of||c.yt:c.yt||c.of);
-const tag=c=>src==='of'?(c.of?new URL(c.of).hostname.replace(/^(www|news|onair)\./,''):'YouTube'):c.q;
+const tag=c=>c.t.length?c.q:'Abre afuera';
 let fav=new Set(load()),cur=0,hd=false,onlyFav=false,tune=null,last=null;
 const star=c=>`<button class="fav" data-f="${c.h}" aria-pressed="${fav.has(c.h)}" aria-label="Favorito: ${c.name}">${fav.has(c.h)?'★':'☆'}</button>`;
-const link=(c,inner)=>`<a href="${url(c)}" target="_blank" rel="noopener" data-n="${c.n}">${inner}</a>`;
+const link=(c,inner)=>`<a href="${c.url}" target="_blank" rel="noopener" data-n="${c.n}">${inner}</a>`;
 const hora=tz=>new Intl.DateTimeFormat('es-MX',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
-$('#n').textContent=C.length;
+$('#n').textContent=C.length;$('#nhk').textContent=C.find(c=>c.h==='NHKWORLDJAPAN').n;
 let bars=[];
-const draw=()=>{$('#bars').innerHTML=G.map((g,i)=>`<div class="bar" style="--c:${g[3]};--t:${g[4]}"><button class="tab" data-g="${i}"><b>${g[0]}</b><span data-tz="${g[1]}"></span></button><div class="in"><h2>${g[0]}</h2><p class="now">En ${g[2]==='UTC'?'horario universal':g[2]} son las <span data-tz="${g[1]}"></span></p>${C.filter(c=>c.gi===i).map(c=>`<div class="ch">${link(c,`<i>${c.n}</i><span><b>${c.name}</b><small>${c.lang}</small></span><span class="q">${tag(c)}</span>`)}${star(c)}</div>`).join('')}</div></div>`).join('');
+const draw=()=>{$('#bars').innerHTML=G.map((g,i)=>`<div class="bar" style="--c:${g[3]};--t:${g[4]}"><button class="tab" data-g="${i}"><b>${g[0]}</b>${g[1]?`<span data-tz="${g[1]}"></span>`:''}</button><div class="in"><h2>${g[0]}</h2><p class="now">${g[1]?`En ${g[2]==='UTC'?'horario universal':g[2]} son las <span data-tz="${g[1]}"></span>`:g[2]}</p>${C.filter(c=>c.gi===i).map(c=>`<div class="ch">${link(c,`<i>${c.n}</i><span><b>${c.name}</b><small>${c.lang}</small></span><span class="q">${tag(c)}</span>`)}${star(c)}</div>`).join('')}</div></div>`).join('');
 bars=[...document.querySelectorAll('.bar')]};
 const open=i=>{cur=(i+G.length)%G.length;bars.forEach((b,j)=>b.classList.toggle('on',j===cur));try{localStorage.setItem('tele-pais',cur)}catch{}};
 const clock=()=>document.querySelectorAll('[data-tz]').forEach(e=>e.textContent=hora(e.dataset.tz));
@@ -200,20 +261,25 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const list=()=>{const s=norm($('#s').value.trim()),l=$('#l').value;
  const r=C.filter(c=>norm(c.name+' '+G[c.gi][0]).includes(s)&&(!l||c.lang===l)&&(!hd||parseInt(c.q)>=1080)&&(!onlyFav||fav.has(c.h)));
  $('#list').innerHTML=r.map(c=>`<div class="row" style="--c:${G[c.gi][3]==='#0c0c0e'?'#6a6a74':G[c.gi][3]}">${link(c,`<u></u><i>${c.n}</i><span><b>${c.name}</b><small>${G[c.gi][0]}, ${c.lang.toLowerCase()}</small></span><span class="q">${tag(c)}</span>`)}${star(c)}</div>`).join('')||`<p class="none">${onlyFav&&!fav.size?'Todavía no tienes favoritos. Toca la estrella de un canal y aquí aparece.':'No hay canales con ese filtro.'}</p>`};
-const dice=()=>{const c=C[Math.floor(Math.random()*C.length)];$('#zap').href=url(c);$('#zap').dataset.n=c.n};
-const E=C.filter(c=>c.id);
-const play=n=>{const c=C[n-1];if(!c.id)return;last=c;$('#fr').src=`https://www.youtube.com/embed/live_stream?channel=${c.id}&autoplay=1&playsinline=1`;
- $('#tt').textContent=`${c.n}  ${c.name}`;$('#yt').href=c.yt;$('#tv').classList.add('on');$('#nx').focus()};
+const dice=()=>{const c=C[Math.floor(Math.random()*C.length)];$('#zap').href=c.url;$('#zap').dataset.n=c.n};
+const E=C.filter(c=>c.t.length);
+const YP='autoplay=1&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+const dir=f=>YV.test(f)?`https://www.youtube.com/embed/${f.slice(2)}?${YP}`:YC.test(f)?`https://www.youtube.com/embed/live_stream?channel=${f}&${YP}`:f.startsWith('tw:')?`https://player.twitch.tv/?channel=${f.slice(3)}&parent=${location.hostname}&autoplay=true`:f.startsWith('ia:')?`https://archive.org/embed/${f.slice(3)}?autoplay=1`:f;
+let cola=[];
+const otra=()=>{const f=cola.shift();if(f){$('#no').hidden=true;$('#fr').src=dir(f)}else{$('#fr').removeAttribute('src');$('#no').hidden=false}};
+const play=n=>{const c=C[n-1];if(!c||!c.t.length)return;last=c;cola=[...c.t];otra();
+ $('#tt').textContent=`${c.n}  ${c.name}`;$('#yt').href=c.url;$('#tv').classList.add('on');$('#nx').focus()};
+// YouTube avisa aquí si un video ya no existe o no se deja ver: se prueba la siguiente fuente.
+$('#fr').addEventListener('load',()=>{if(/youtube\.com/.test($('#fr').src))$('#fr').contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'https://www.youtube.com')});
+addEventListener('message',e=>{if(e.origin!=='https://www.youtube.com'||e.source!==$('#fr').contentWindow)return;let d;try{d=JSON.parse(e.data)}catch{return}if(d.event==='onError')otra()});
 const step=d=>play(E[(E.indexOf(last)+d+E.length)%E.length].n);
 const stop=()=>{$('#fr').removeAttribute('src');$('#tv').classList.remove('on');if(last){open(last.gi);bars[cur].querySelector(`[data-n="${last.n}"]`)?.focus()}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-g],[data-f],[data-n]');if(!t)return;
  if(t.dataset.g){open(+t.dataset.g);bars[cur].querySelector('.ch a').focus({preventScroll:true})}
  else if(t.dataset.f){const h=t.dataset.f;fav.has(h)?fav.delete(h):fav.add(h);try{localStorage.setItem('tele-fav',JSON.stringify([...fav]))}catch{}
   const on=fav.has(h);document.querySelectorAll('.fav').forEach(b=>{if(b.dataset.f===h){b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on)}});if(onlyFav)list()}
- else if(t.dataset.n){const n=+t.dataset.n,c=C[n-1];if(own&&c.id&&src==='yt'){e.preventDefault();play(n)}if(t.id==='zap')setTimeout(dice,50)}});
+ else if(t.dataset.n){const n=+t.dataset.n,c=C[n-1];if(own&&c.t.length){e.preventDefault();play(n)}if(t.id==='zap')setTimeout(dice,50)}});
 $('#s').oninput=$('#l').onchange=list;
-const setSrc=v=>{src=v;try{localStorage.setItem('tele-src',v)}catch{}document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v));draw();open(cur);clock();list();dice()};
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>setSrc(b.dataset.s));
 $('#hd').onclick=e=>{hd=!hd;e.currentTarget.setAttribute('aria-pressed',hd);list()};
 $('#fv').onclick=e=>{onlyFav=!onlyFav;e.currentTarget.setAttribute('aria-pressed',onlyFav);list()};
 $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);$('#cl').onclick=stop;
@@ -221,7 +287,7 @@ let num='';
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;
  const tv=$('#tv').classList.contains('on');
  if(tv){if(e.key==='Escape')stop();else if(e.key==='ArrowUp'||e.key==='ChannelUp'){e.preventDefault();step(1)}else if(e.key==='ArrowDown'||e.key==='ChannelDown'){e.preventDefault();step(-1)}}
- if(/^\d$/.test(e.key)){num=(num+e.key).slice(-2);$('#osd').textContent=num;$('#osd').style.display='block';clearTimeout(tune);
+ if(/^\d$/.test(e.key)){num=(num+e.key).slice(-3);$('#osd').textContent=num;$('#osd').style.display='block';clearTimeout(tune);
   tune=setTimeout(()=>{const c=C[+num-1];num='';$('#osd').style.display='none';if(!c)return;if(tv)return play(c.n);open(c.gi);const a=bars[cur].querySelector(`[data-n="${c.n}"]`);a.focus();a.scrollIntoView({block:'center'})},900);return}
  if(tv)return;
  const at=document.activeElement,inBars=at===document.body||$('#bars').contains(at);if(!inBars)return;
@@ -229,6 +295,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPU
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();open(cur+(e.key==='ArrowRight'?1:-1));bars[cur].querySelector('.ch a').focus()}
  else if(e.key==='ArrowDown'&&i<as.length-1){e.preventDefault();as[i+1].focus()}
  else if(e.key==='ArrowUp'&&i>0){e.preventDefault();as[i-1].focus()}});
+if(!own&&location.hostname)$('#aviso').hidden=false;
 let ini=0;try{ini=+localStorage.getItem('tele-pais')||0}catch{}
-cur=ini;setSrc(src);setInterval(clock,10000);
+draw();open(ini);clock();list();dice();setInterval(clock,10000);
 }</script></body></html>
