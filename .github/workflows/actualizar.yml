@@ -1,0 +1,31 @@
+name: Actualizar canales en vivo
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 actualizar.py
+        env:
+          YT_CLAVE: ${{ secrets.YT_CLAVE }}
+      - name: Guardar si hubo cambios
+        run: |
+          git add vivos.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar canales en vivo"
+          git pull --rebase
+          git push
