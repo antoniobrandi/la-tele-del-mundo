@@ -111,7 +111,7 @@ footer{padding-block:24px 40px;color:var(--dim)}
 <button id="hd" aria-pressed="false">Solo 1080p o más</button>
 <button id="fv" aria-pressed="false">Mis favoritos</button></div>
 <div id="list"></div>
-<p class="note">Con teclado o control: flechas para moverte, Enter para ver, o marca el número del canal. La resolución es la máxima que cada canal transmite. «Fuera del aire» quiere decir que el canal no tenía nada en vivo en la última revisión automática. Si se ve borroso, en YouTube abre el engrane, entra a Calidad y escoge la más alta.</p>
+<p class="note">Con teclado o control: flechas para moverte, Enter para ver, o marca el número del canal. La resolución es la máxima que cada canal transmite. Si se ve borroso, en YouTube abre el engrane, entra a Calidad y escoge la más alta.</p>
 <p class="note">«Twitch» y «Archivo» son canales fuera de YouTube. «Archivo» quiere decir que empieza desde el principio cuando le das clic, no es señal en vivo.</p>
 <p class="note">Sumo: el torneo de enero va del 10 al 24 de enero de 2027. NHK World pasaría resúmenes y cuatro días en vivo en <a href="https://www3.nhk.or.jp/nhkworld/en/live_tv/" target="_blank" rel="noopener">su sitio</a>, según guías de aficionados. Confirma el horario antes.</p>
 <p class="note">Cine mexicano clásico: lo pasa gratis <a href="https://pluto.tv/mx/watch/live-tv/29358/" target="_blank" rel="noopener">Pluto TV, Cine Clásico</a>. Ese abre afuera porque no encontramos permiso para ponerlo aquí.</p>
@@ -296,7 +296,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPU
  else if(e.key==='ArrowDown'&&i<as.length-1){e.preventDefault();as[i+1].focus()}
  else if(e.key==='ArrowUp'&&i>0){e.preventDefault();as[i-1].focus()}});
 if(!own&&location.hostname)$('#aviso').hidden=false;
-// Una tarea de GitHub guarda aquí el video en vivo actual de cada canal. Si no responde, quedan los de arriba.
+// vivos.json puede traer el video en vivo actual de cada canal. Vacío, quedan los de arriba.
 if(own)fetch('https://raw.githubusercontent.com/antoniobrandi/la-tele-del-mundo/main/vivos.json').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
  for(const c of C){const v=d.v?.[c.h];if(/^[\w-]{11}$/.test(v||'')){const f='v:'+v;c.t=[f,...c.t.filter(x=>x!==f)];c.url=afuera(c.h,c.t)}
   else if(d.caidos?.includes(c.h))c.q='Fuera del aire'}
