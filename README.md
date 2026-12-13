@@ -7,3 +7,5 @@ Guía gratis de 44 canales de noticias en vivo, por país. Cada canal abre su se
 - Un solo archivo HTML, sin dependencias de JavaScript
 
 Proyecto independiente, sin relación con las cadenas. No aloja ni retransmite video.
+
+Hecha por [Antonio Brandi](https://github.com/antoniobrandi), con ayuda de IA.

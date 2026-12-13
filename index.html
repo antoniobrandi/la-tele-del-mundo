@@ -2,6 +2,8 @@
 <html lang="es-MX"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La tele del mundo</title>
+<meta name="author" content="Antonio Brandi">
+<meta name="description" content="Guía gratis de 44 canales de noticias en vivo de todo el mundo, ordenados por país.">
 <meta name="claude:search" content="Guía de canales de noticias internacionales en vivo y gratis, ordenados por país. Se escoge un país en una carta de ajuste de barras de colores y cada canal abre su señal oficial; se cambia entre YouTube y el sitio de cada cadena, se maneja con control, teclado o dedo, con favoritos, buscador y filtro de HD. También explica cómo armar una cajita portátil para cualquier pantalla. Otros nombres: guía de TV, zapping, canales en vivo, TV en línea.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
@@ -71,6 +73,8 @@ header p{color:var(--dim)}
 #falta{background:#1d2cf3;color:#fff;padding-block:clamp(36px,5vw,60px)}
 #falta dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 36px;margin:22px 0 0}
 #falta dt{font-weight:900;font-size:20px}#falta dd{margin:4px 0 0}
+#autor{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;padding-block:clamp(32px,4vw,52px);border-bottom:1px solid #3a3a42}
+#autor h2{font-size:clamp(26px,3.4vw,42px)}#autor p{margin-top:8px;color:var(--dim)}
 footer{padding-block:24px 40px;color:var(--dim)}
 
 /* reproductor: solo cuando la página vive en tu propia dirección */
@@ -141,6 +145,7 @@ footer{padding-block:24px 40px;color:var(--dim)}
 <div><dt>ESPN, RedZone y NBA</dt><dd>Van con tu plan de cable o con una suscripción. Aquí no hay enlaces pirata.</dd></div>
 <div><dt>Rai 1 y Telefe completo</dt><dd>Rai 1 está bloqueada fuera de Italia. De Telefe hay noticias en vivo, no toda la programación.</dd></div></dl></section>
 </main>
+<section id="autor" class="pad"><div><h2>Hecha por Antonio Brandi</h2><p>Diseñada y programada con ayuda de IA.</p></div><a class="btn" href="https://github.com/antoniobrandi" target="_blank" rel="noopener">Ver mi GitHub</a></section>
 <footer class="pad">Proyecto personal, gratis e independiente, sin relación con las cadenas. No guarda ni retransmite video: cada señal viene del canal oficial, y las marcas son de sus dueños. Revisadas desde México el 13 de diciembre de 2026. En los dos casos ves lo que el canal tenga en vivo en ese momento.</footer>
 
 <div id="osd" class="big" aria-live="polite"></div>
