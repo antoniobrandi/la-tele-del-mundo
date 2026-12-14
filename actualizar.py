@@ -131,8 +131,8 @@ def revisar(lista, antes, turno, pedir=pedir):
 
 def main(pedir=pedir, ruta=os.path.join(AQUI, "vivos.json"), ahora=None):
     if not os.environ.get("YT_CLAVE", "").strip():
-        print("::notice::Falta el secreto YT_CLAVE. No se hizo nada.")
-        return "sin clave"
+        print("::error::Falta el secreto YT_CLAVE. No se hizo nada.")
+        return "falla"
     ahora = ahora or datetime.datetime.now(datetime.timezone.utc)
     with open(os.path.join(AQUI, "index.html"), encoding="utf8") as f:
         lista = canales(f.read())
